@@ -1,0 +1,18 @@
+For a Windows utility like **ThorClean**—launching heavy installers, tracking processes/exit codes, and deleting or recycling 30 GB+ files—the best language depends on whether you want **native Windows ergonomics**, **zero-runtime-dependency binaries**, or **fast prototyping**.
+
+### Top Language Choices for Windows
+
+| Language | Best For | Pros on Windows | Trade-offs |
+| --- | --- | --- | --- |
+| **C# (.NET)** | Native Windows desktop apps, context-menu/shell integration, fast UI development | First-class Windows APIs, clean process management (`System.Diagnostics.Process`), easy WinForms/WPF/WinUI interfaces, and solid Restart Manager / shell wrappers. | Requires the .NET runtime unless published self-contained (which adds binary size). |
+| **Rust** | Small, fast, self-contained single `.exe` with direct Win32/COM access | Produces a single native binary with no runtime required, strong memory safety, and great Win32 bindings (`windows` / `windows-rs` crate) for process handles, snapshots, and file operations. | Steeper learning curve and more boilerplate when calling raw Windows APIs or building rich UIs. |
+| **Go** | Fast CLI tools, background helpers, or lightweight daemons | Quick compile times, easy cross-compilation, clean concurrency for monitoring processes and disk space. | Windows UI options are less native than C#, and Windows syscall/API wrappers can feel more low-level. |
+| **C++** | Deepest low-level Windows / Win32 / WinRT control | Direct access to every Windows API and WinRT/WinUI path without an FFI layer. | Slower development velocity and higher risk of memory/pointer bugs if not disciplined. |
+
+### Which One Should You Pick First?
+
+* **Pick C# (.NET)** if your priority is **shipping a clean Windows desktop app quickly** with dialogs, progress/status indicators, process exit-code checks, and safe file deletion (such as moving to the Recycle Bin instead of permanent `Delete` right away).
+* **Pick Rust** if your priority is **a tiny, standalone `.exe` with zero runtime dependencies** and tight systems control over process monitoring and file handles on Windows.
+* **Start with a CLI/core engine first**, regardless of language: get the **launch -> wait for completion -> verify exit code -> check file locks -> delete/recycle** loop rock-solid before spending time on fancy UI or shell context menus.
+
+If you want to start coding right away, do you prefer a **command-line/background tool first** or a **graphical Windows app**, and which language feels most natural to you?
