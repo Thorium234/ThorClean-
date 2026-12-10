@@ -1,0 +1,24 @@
+That is a very real annoyance on Windows—especially with 30 GB+ games, CAD suites, or dev toolchains sitting around in `Downloads` after setup is done.
+
+To answer your core question straight up: **yes, variations of this already exist**, though usually split across different tools rather than one unified "drop installer -> run setup -> auto-delete" workflow. Here is how existing tools compare to what you are describing:
+
+### Has Anyone Done This?
+
+* **Cleanup & Disk-Space Utilities:** Tools like **CCleaner**, **BleachBit**, **TreeSize**, or **WizTree** find large files and leftover installer caches *after* the fact, and Windows itself has **Storage Sense** to clear temporary/download clutter on a schedule. They clean up, but they don't act as a wrapper around launching a specific installer and wiping it cleanly on completion.
+* **Package Managers & Automated Installers:** Tools like **winget**, **Chocolatey**, and **Ninite** automate downloading and installing software, and typically clean up temporary installer files afterward. However, they pull from repositories or vendor URLs rather than taking a huge offline installer file you already downloaded and orchestrating its lifecycle.
+* **Self-Extracting / Wrapper Installers:** Many commercial installers unpack files to a temporary directory and delete those extracted files on exit—though they usually leave your original `.exe` or `.msi` untouched in `Downloads`.
+
+### What Makes Your "ThorClean" Idea Distinct
+
+If you build **ThorClean** around that exact flow—pointing it at a heavy installer, running/managing the install, verifying success, and deleting the installer (or moving it to a staging/trash queue safely)—the real value is **workflow convenience + safety**:
+
+1. **Zero manual hunting:** Instead of opening `Downloads` or `This PC`, finding a 30 GB file weeks later, and wondering if you still need it, it disappears right after installation.
+2. **Safety checks before deletion:** A good tool wouldn't delete a 30 GB file the instant a child process spawns. It would wait for the installer process to exit cleanly, check for pending reboot/extractor processes, and optionally move to Recycle Bin first or confirm disk space reclaimed.
+3. **Real edge cases to watch out for:**
+* **UAC / Admin elevation:** Many Windows installers spawn a separate elevated process and exit the initial launcher early. If ThorClean watches the wrong process ID, it could delete the installer while setup is still unpacking 20 GB of data.
+* **Repairs, rollbacks, or re-runs:** Once a 30 GB installer is deleted, if an installation fails halfway or you need to modify/repair components later, you have to re-download it—unless you keep an optional "keep/archive" toggle for slow or metered connections.
+* **Antivirus false positives:** Any utility that launches installers and deletes files automatically can trigger heuristic flags if unsigned or aggressive.
+
+
+
+The problem is genuinely real for Windows users. The key to making it worth using—rather than "I can just right-click and delete it"—is **rock-solid process tracking, safe cleanup, and zero interference with the installer itself**.
